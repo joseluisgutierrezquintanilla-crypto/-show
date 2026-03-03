@@ -1,0 +1,25 @@
+{
+  "name": "Inventario",
+  "type": "object",
+  "properties": {
+    "nombre": { "type": "string", "description": "Nombre del ítem" },
+    "categoria": {
+      "type": "string",
+      "enum": ["Equipo", "Instrumento", "Vestuario", "Merch", "Otro"],
+      "description": "Categoría del ítem"
+    },
+    "descripcion": { "type": "string", "description": "Descripción detallada" },
+    "cantidad": { "type": "number", "default": 1, "description": "Cantidad disponible" },
+    "estado": {
+      "type": "string",
+      "enum": ["Bueno", "Regular", "Malo", "En_Reparacion"],
+      "default": "Bueno",
+      "description": "Estado del ítem"
+    },
+    "valor_estimado": { "type": "number", "description": "Valor estimado en Bs" },
+    "responsable": { "type": "string", "description": "Email del responsable" },
+    "imagen_url": { "type": "string", "description": "URL de imagen del ítem" },
+    "notas": { "type": "string", "description": "Notas adicionales" }
+  },
+  "required": ["nombre", "categoria", "cantidad", "estado"]
+}

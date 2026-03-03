@@ -1,0 +1,17 @@
+{
+  "name": "CajaChica",
+  "type": "object",
+  "properties": {
+    "tipo": {
+      "type": "string",
+      "enum": ["Ingreso_Multa", "Gasto"],
+      "description": "Tipo de movimiento en caja chica"
+    },
+    "concepto": { "type": "string", "description": "Descripción del movimiento" },
+    "monto": { "type": "number", "description": "Monto en Bs" },
+    "fecha": { "type": "string", "format": "date", "description": "Fecha del movimiento" },
+    "multa_id": { "type": "string", "description": "ID de la multa relacionada (si aplica)" },
+    "aprobado_por": { "type": "string", "description": "Email del socio que aprobó el gasto" }
+  },
+  "required": ["tipo", "concepto", "monto", "fecha"]
+}

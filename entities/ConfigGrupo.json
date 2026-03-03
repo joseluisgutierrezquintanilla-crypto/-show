@@ -1,0 +1,15 @@
+{
+  "name": "ConfigGrupo",
+  "type": "object",
+  "properties": {
+    "clave": { "type": "string", "description": "Clave única de configuración (ej: multa_retraso, porcentaje_socio)" },
+    "valor": { "type": "string", "description": "Valor de la configuración" },
+    "descripcion": { "type": "string", "description": "Descripción de la configuración" },
+    "categoria": {
+      "type": "string",
+      "enum": ["Multas", "Porcentajes", "Miembros", "General"],
+      "default": "General"
+    }
+  },
+  "required": ["clave", "valor"]
+}

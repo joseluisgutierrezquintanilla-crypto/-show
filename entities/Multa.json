@@ -1,0 +1,20 @@
+{
+  "name": "Multa",
+  "type": "object",
+  "properties": {
+    "musico_email": { "type": "string", "description": "Email del músico multado" },
+    "musico_nombre": { "type": "string", "description": "Nombre del músico multado" },
+    "tipo": {
+      "type": "string",
+      "enum": ["Retraso", "Falta_Uniforme", "Falta_Equipo", "Inasistencia", "Otro"],
+      "description": "Tipo de multa"
+    },
+    "monto": { "type": "number", "description": "Monto de la multa en Bs" },
+    "show_id": { "type": "string", "description": "ID del show relacionado (opcional)" },
+    "show_nombre": { "type": "string", "description": "Nombre del show relacionado" },
+    "descripcion": { "type": "string", "description": "Descripción detallada" },
+    "fecha": { "type": "string", "format": "date", "description": "Fecha de la multa" },
+    "pagada": { "type": "boolean", "default": false, "description": "Si la multa fue pagada a caja chica" }
+  },
+  "required": ["musico_email", "musico_nombre", "tipo", "monto", "fecha"]
+}

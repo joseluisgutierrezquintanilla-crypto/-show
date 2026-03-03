@@ -1,0 +1,31 @@
+{
+  "name": "Show",
+  "type": "object",
+  "properties": {
+    "fecha": { "type": "string", "format": "date", "description": "Fecha del show" },
+    "hora": { "type": "string", "description": "Hora del show (ej: 20:00)" },
+    "lugar": { "type": "string", "description": "Nombre del lugar o evento" },
+    "ciudad": { "type": "string", "description": "Ciudad donde se realiza" },
+    "direccion": { "type": "string", "description": "Dirección exacta" },
+    "contratante": { "type": "string", "description": "Nombre del contratante" },
+    "telefono_contratante": { "type": "string", "description": "Teléfono del contratante" },
+    "monto_total": { "type": "number", "description": "Monto total acordado en Bs" },
+    "adelanto_pagado": { "type": "number", "default": 0, "description": "Adelanto recibido en Bs" },
+    "pago_final": { "type": "number", "default": 0, "description": "Pago final recibido en Bs" },
+    "estado": {
+      "type": "string",
+      "enum": ["Pendiente", "Confirmado", "Realizado", "Cancelado"],
+      "default": "Pendiente",
+      "description": "Estado del show"
+    },
+    "musicos_asistentes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Lista de emails de músicos que asistieron"
+    },
+    "gastos_show": { "type": "number", "default": 0, "description": "Gastos directos del show en Bs" },
+    "notas": { "type": "string", "description": "Notas adicionales" },
+    "es_publico": { "type": "boolean", "default": true, "description": "Si aparece en la web pública" }
+  },
+  "required": ["fecha", "lugar", "ciudad", "estado"]
+}

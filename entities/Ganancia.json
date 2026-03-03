@@ -1,0 +1,30 @@
+{
+  "name": "Ganancia",
+  "type": "object",
+  "properties": {
+    "show_id": { "type": "string", "description": "ID del show" },
+    "show_nombre": { "type": "string", "description": "Nombre/lugar del show" },
+    "show_fecha": { "type": "string", "format": "date", "description": "Fecha del show" },
+    "monto_total_show": { "type": "number", "description": "Total cobrado en el show" },
+    "total_gastos": { "type": "number", "description": "Total de gastos del show" },
+    "total_multas": { "type": "number", "description": "Total de multas del show" },
+    "ganancia_neta": { "type": "number", "description": "Ganancia neta a distribuir" },
+    "musicos_participantes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string" },
+          "nombre": { "type": "string" },
+          "porcentaje": { "type": "number" },
+          "monto": { "type": "number" }
+        }
+      },
+      "description": "Lista de músicos con su porcentaje y monto"
+    },
+    "calculado_por": { "type": "string", "description": "Email del usuario que calculó" },
+    "fecha_calculo": { "type": "string", "format": "date", "description": "Fecha del cálculo" },
+    "notas": { "type": "string", "description": "Notas adicionales" }
+  },
+  "required": ["show_id", "show_nombre", "show_fecha", "ganancia_neta"]
+}
